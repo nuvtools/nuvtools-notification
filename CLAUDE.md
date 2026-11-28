@@ -101,7 +101,8 @@ Default config section names must contain **no dots** and no `NuvTools` prefix �
 
 ## Project Settings
 
-- **Target Frameworks**: `net8;net9;net10.0`
+- **Target Frameworks**: `net8.0;net9.0;net10.0;net11.0` (building requires the .NET 11 SDK)
+- **Dependency policy**: each target framework references `Microsoft.Extensions.*` / `Microsoft.AspNetCore.*` / `System.Security.Cryptography.Pkcs` from its own .NET line (`net8.0` → 8.0.x, `net9.0` → 9.0.x, `net10.0` → 10.0.x, `net11.0` → 11.0.x). Exception: the Azure SDK packages (`Messaging.Azure.ServiceBus`, `Realtime.Azure.SignalR`) keep `Microsoft.Extensions.*` on 10.0.x below `net11.0`, because Azure.Core 1.64+ requires Microsoft.Extensions >= 10.0.10 on every framework.
 - **Assembly Signing**: All projects use `.snk` strong name signing
 - **Nullable Reference Types**: Enabled
 - **Implicit Usings**: Enabled

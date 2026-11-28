@@ -36,6 +36,6 @@ jobs:
       project: src/NuvTools.Notification.Realtime.Azure.SignalR/NuvTools.Notification.Realtime.Azure.SignalR.csproj
       package-id: NuvTools.Notification.Realtime.Azure.SignalR
       tag-prefix: signalr-v
-      target-frameworks: "net8.0 net9.0 net10.0"
+      target-frameworks: "net8.0 net9.0 net10.0 net11.0"
       push: ${{ inputs.push == true }}
     secrets: inherit

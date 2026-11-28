@@ -1,13 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<TargetFrameworks>net8;net9;net10.0</TargetFrameworks>
+		<TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 		<Authors>Nuv Tools</Authors>
 		<Copyright>Copyright © 2026 Nuv Tools</Copyright>
 		<PackageProjectUrl>https://nuvtools.com</PackageProjectUrl>
 		<Description>SMTP implementation for NuvTools.Notification.Mail using MailKit and MimeKit. Provides SMTPMailService for sending emails with full support for HTML content, file attachments, SSL/TLS encryption, and authentication. Configurable via dependency injection.</Description>
-		<Version>10.1.14</Version>
+		<Version>11.0.0</Version>
 		<GenerateDocumentationFile>True</GenerateDocumentationFile>
 		<EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
 		<PackageIcon>icon.png</PackageIcon>
@@ -55,11 +55,17 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <PackageReference Include="MailKit" Version="4.18.1" />
-	  <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.13" />
+	  <PackageReference Include="MailKit" Version="5.0.0" />
+	  <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="8.0.0" Condition="'$(TargetFramework)' == 'net8.0'" />
+	  <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="9.0.23" Condition="'$(TargetFramework)' == 'net9.0'" />
+	  <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.15" Condition="'$(TargetFramework)' == 'net10.0'" />
+	  <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.0" Condition="'$(TargetFramework)' == 'net11.0'" />
 	  <!-- MimeKit only asks for 10.0.0, which has known vulnerabilities; this lifts it to the
 	       patched release. -->
-	  <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
+	  <PackageReference Include="System.Security.Cryptography.Pkcs" Version="8.0.2" Condition="'$(TargetFramework)' == 'net8.0'" />
+	  <PackageReference Include="System.Security.Cryptography.Pkcs" Version="9.0.23" Condition="'$(TargetFramework)' == 'net9.0'" />
+	  <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.15" Condition="'$(TargetFramework)' == 'net10.0'" />
+	  <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0" Condition="'$(TargetFramework)' == 'net11.0'" />
 	</ItemGroup>
 
 	<ItemGroup>

@@ -34,7 +34,7 @@ A comprehensive set of modular .NET libraries for notification and messaging sce
 ## Building and Development
 
 ### Prerequisites
-- .NET 8 SDK or later
+- .NET 11 SDK (the packages can be consumed from .NET 8, 9, 10, or 11)
 - Visual Studio 2022 17.4+ or JetBrains Rider 2023.1+ (for `.slnx` support)
 
 ### Build Commands
@@ -48,7 +48,9 @@ dotnet clean NuvTools.Notification.slnx                 # Clean build artifacts
 
 ## Target Frameworks
 
-All libraries target `.NET 8`, `.NET 9`, and `.NET 10`.
+All libraries target `.NET 8`, `.NET 9`, `.NET 10`, and `.NET 11` (`net8.0;net9.0;net10.0;net11.0`).
+
+Each target framework references the .NET platform packages (`Microsoft.Extensions.*`, `Microsoft.AspNetCore.*`) from its own .NET line. The Azure packages (`Messaging.Azure.ServiceBus`, `Realtime.Azure.SignalR`) are the exception: below `net11.0` they keep `Microsoft.Extensions.*` on the 10.0 line, which the Azure SDK requires on every framework.
 
 ## Contributing
 

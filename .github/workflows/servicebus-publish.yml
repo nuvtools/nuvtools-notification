@@ -36,6 +36,6 @@ jobs:
       project: src/NuvTools.Notification.Messaging.Azure.ServiceBus/NuvTools.Notification.Messaging.Azure.ServiceBus.csproj
       package-id: NuvTools.Notification.Messaging.Azure.ServiceBus
       tag-prefix: servicebus-v
-      target-frameworks: "net8.0 net9.0 net10.0"
+      target-frameworks: "net8.0 net9.0 net10.0 net11.0"
       push: ${{ inputs.push == true }}
     secrets: inherit

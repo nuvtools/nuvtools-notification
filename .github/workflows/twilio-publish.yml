@@ -36,6 +36,6 @@ jobs:
       project: src/NuvTools.Notification.Mail.Twilio/NuvTools.Notification.Mail.Twilio.csproj
       package-id: NuvTools.Notification.Mail.Twilio
       tag-prefix: twilio-v
-      target-frameworks: "net8.0 net9.0 net10.0"
+      target-frameworks: "net8.0 net9.0 net10.0 net11.0"
       push: ${{ inputs.push == true }}
     secrets: inherit

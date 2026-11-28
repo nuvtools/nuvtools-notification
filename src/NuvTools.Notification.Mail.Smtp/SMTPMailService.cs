@@ -1,3 +1,4 @@
+using MailKit;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using Microsoft.Extensions.Options;
@@ -113,7 +114,7 @@ public class SMTPMailService(IOptions<SmtpMailConfigurationSection> appMailConfi
 
             await client.ConnectAsync(_appMailConfiguration.Host, _appMailConfiguration.Port, SecureSocketOptions.Auto, cancellationToken);
             await client.AuthenticateAsync(_appMailConfiguration.UserName, _appMailConfiguration.Password, cancellationToken);
-            await client.SendAsync(message, cancellationToken);
+            await client.SendAsync(new SendRequest(message), cancellationToken);
             await client.DisconnectAsync(true, cancellationToken);
         }
 

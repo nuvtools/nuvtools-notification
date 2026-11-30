@@ -11,6 +11,8 @@
     <Project Path="src\NuvTools.Notification.Realtime\NuvTools.Notification.Realtime.csproj" />
     <Project Path="src\NuvTools.Notification.Realtime.Azure.SignalR\NuvTools.Notification.Realtime.Azure.SignalR.csproj" />
     <Project Path="src\NuvTools.Notification.Realtime.Azure.SignalR.Client\NuvTools.Notification.Realtime.Azure.SignalR.Client.csproj" />
+    <Project Path="src\NuvTools.Notification.Sms\NuvTools.Notification.Sms.csproj" />
+    <Project Path="src\NuvTools.Notification.Sms.Twilio\NuvTools.Notification.Sms.Twilio.csproj" />
   </Folder>
   <Folder Name="/tests/" />
   <Properties Name="Configuration">

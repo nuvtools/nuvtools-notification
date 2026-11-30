@@ -21,6 +21,10 @@
 		<ImplicitUsings>true</ImplicitUsings>
 		<Nullable>enable</Nullable>
 
+		<!-- NU1903: Microsoft.Bcl.Memory vulnerability is a transitive dependency from the Twilio SDK.
+		     Suppressed until Twilio releases an update with the fix. -->
+		<NoWarn>$(NoWarn);NU1903</NoWarn>
+
 		<!-- SourceLink: a stack trace from a consumer's process steps into the exact commit this
 		     package was built from. EmbedUntrackedSources covers the generated files, which are the
 		     ones a debugger otherwise cannot find. The .NET 8+ SDK has SourceLink built in, so no

@@ -33,6 +33,7 @@ No test projects exist in this repository.
 - **Message lifecycle**: `IMessageContext` — `CompleteAsync`, `AbandonAsync`, `DeadLetterAsync` (explicit acknowledgment; `AutoCompleteMessages` defaults to `false`)
 - **Mail**: `IMailService` — `SendAsync(MailMessage, CancellationToken)` returning `MailSendResult` (`Reference`, `TrackingLocation`)
 - **Realtime sender**: `Realtime.Interfaces.IMessageSender<T>` — `SendAsync(T, CancellationToken)` (separate namespace from messaging sender)
+- **Realtime user sender**: `Realtime.Interfaces.IUserMessageSender<T>` — `SendAsync(string userId, T, CancellationToken)`, to the connections of one user only
 
 ### Message Envelope Pattern
 
@@ -65,7 +66,9 @@ Receivers build their processor from the base class's `Client` rather than openi
 
 ### SignalR Convention
 
-`AzureSignalRSender<T>` broadcasts via `hubContext.Clients.All` using method name `"Consume_{typeof(T).Name}"`. `AzureSignalRReceiver<T>` registers a handler for the same method name and applies debouncing (default 1000ms) to prevent event flooding.
+`AzureSignalRSender<T>` broadcasts via `hubContext.Clients.All` and `AzureSignalRUserSender<T>` sends via `hubContext.Clients.User(userId)`, both on method name `"Consume_{typeof(T).Name}"` (built in one place, `SignalRMethodName.For<T>()`). The client type must have the same name as the server type.
+
+On the client, `AzureSignalRClient` is one connection for any number of message types (`Subscribe<T>(Action<T>)`), with an optional access token provider (required to receive user-targeted messages), automatic reconnection, a `Reconnected` event and async disposal; it delivers every message. `AzureSignalRReceiver<T>` opens one connection per type and applies debouncing (default 1000ms), raising only the last message of each window — keep it for "something changed" notices, never for messages that must all arrive.
 
 ### Mail Layering Rule
 

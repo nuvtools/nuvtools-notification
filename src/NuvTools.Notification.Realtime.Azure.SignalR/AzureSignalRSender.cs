@@ -26,6 +26,6 @@ public class AzureSignalRSender<T>(IHubContext<SignalRHub> hubContext) : IMessag
     /// </remarks>
     public async Task SendAsync(T message, CancellationToken cancellationToken)
     {
-        await hubContext.Clients.All.SendAsync($"Consume_{typeof(T).Name}", message, cancellationToken);
+        await hubContext.Clients.All.SendAsync(SignalRMethodName.For<T>(), message, cancellationToken);
     }
 }

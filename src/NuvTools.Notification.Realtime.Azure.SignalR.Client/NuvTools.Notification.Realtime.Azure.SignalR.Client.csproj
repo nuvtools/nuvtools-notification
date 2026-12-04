@@ -6,8 +6,8 @@
 		<Authors>Nuv Tools</Authors>
 		<Copyright>Copyright © 2026 Nuv Tools</Copyright>
 		<PackageProjectUrl>https://nuvtools.com</PackageProjectUrl>
-		<Description>Azure SignalR client-side implementation for receiving real-time notifications. Provides AzureSignalRReceiver with built-in debouncing to prevent event flooding, automatic reconnection on connection loss, and an event-based API for message subscription.</Description>
-		<Version>11.0.0</Version>
+		<Description>Azure SignalR client-side implementation for receiving real-time notifications. Provides AzureSignalRClient, a single authenticated connection that receives any number of message types with automatic reconnection, and AzureSignalRReceiver, a per-type receiver with built-in debouncing to prevent event flooding.</Description>
+		<Version>11.1.0</Version>
 		<GenerateDocumentationFile>True</GenerateDocumentationFile>
 		<EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
 		<PackageIcon>icon.png</PackageIcon>

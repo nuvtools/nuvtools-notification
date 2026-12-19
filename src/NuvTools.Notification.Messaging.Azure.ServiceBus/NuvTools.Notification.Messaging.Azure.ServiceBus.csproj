@@ -7,7 +7,7 @@
 		<Copyright>Copyright © 2026 Nuv Tools</Copyright>
 		<PackageProjectUrl>https://nuvtools.com</PackageProjectUrl>
 		<Description>Azure Service Bus implementation for NuvTools.Notification.Messaging. Includes AzureServiceBusSender for publishing messages and AzureServiceBusReceiver as a background service for consuming messages with automatic deserialization, dead-lettering, retry logic, and concurrent processing support.</Description>
-		<Version>11.0.0</Version>
+		<Version>11.0.1</Version>
 		<GenerateDocumentationFile>True</GenerateDocumentationFile>
 		<EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
 		<PackageIcon>icon.png</PackageIcon>
@@ -57,14 +57,14 @@
 	<ItemGroup>
 		<!-- The Azure SDK asks for Microsoft.Extensions 10.0.x on every framework, net8.0 included, so
 		     below net11.0 these follow the 10.0 line, which still ships net8.0 and net9.0 builds. -->
-		<PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.15" Condition="'$(TargetFramework)' != 'net11.0'" />
-		<PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="11.0.0" Condition="'$(TargetFramework)' == 'net11.0'" />
-		<PackageReference Include="Microsoft.Extensions.Options" Version="10.0.15" Condition="'$(TargetFramework)' != 'net11.0'" />
-		<PackageReference Include="Microsoft.Extensions.Options" Version="11.0.0" Condition="'$(TargetFramework)' == 'net11.0'" />
+		<PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.16" Condition="'$(TargetFramework)' != 'net11.0'" />
+		<PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
+		<PackageReference Include="Microsoft.Extensions.Options" Version="10.0.16" Condition="'$(TargetFramework)' != 'net11.0'" />
+		<PackageReference Include="Microsoft.Extensions.Options" Version="11.0.1" Condition="'$(TargetFramework)' == 'net11.0'" />
 		<PackageReference Include="Azure.Messaging.ServiceBus" Version="7.21.0" />
 		<!-- Azure.Core 1.60+ carries the Azure.Identity credential types (DefaultAzureCredential);
 		     referencing Azure.Identity as well makes those types ambiguous. -->
-		<PackageReference Include="Azure.Core" Version="1.65.0" />
+		<PackageReference Include="Azure.Core" Version="1.65.1" />
 	</ItemGroup>
 
 	<ItemGroup>

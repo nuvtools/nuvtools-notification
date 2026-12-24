@@ -13,8 +13,12 @@
     <Project Path="src\NuvTools.Notification.Realtime.Azure.SignalR.Client\NuvTools.Notification.Realtime.Azure.SignalR.Client.csproj" />
     <Project Path="src\NuvTools.Notification.Sms\NuvTools.Notification.Sms.csproj" />
     <Project Path="src\NuvTools.Notification.Sms.Twilio\NuvTools.Notification.Sms.Twilio.csproj" />
+    <Project Path="src\NuvTools.Notification.WhatsApp\NuvTools.Notification.WhatsApp.csproj" />
+    <Project Path="src\NuvTools.Notification.WhatsApp.Meta\NuvTools.Notification.WhatsApp.Meta.csproj" />
   </Folder>
-  <Folder Name="/tests/" />
+  <Folder Name="/tests/">
+    <Project Path="tests\NuvTools.Notification.WhatsApp.Meta.Tests\NuvTools.Notification.WhatsApp.Meta.Tests.csproj" />
+  </Folder>
   <Properties Name="Configuration">
     <Property Name="Debug|Any CPU" />
     <Property Name="Release|Any CPU" />

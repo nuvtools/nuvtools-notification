@@ -14,16 +14,17 @@ dotnet build src/NuvTools.Notification.Messaging/NuvTools.Notification.Messaging
 dotnet build -c Release NuvTools.Notification.slnx    # Release build (generates NuGet packages)
 ```
 
-No test projects exist in this repository.
+Tests live in `tests/` (NUnit): `dotnet test NuvTools.Notification.slnx`. Only the WhatsApp package has them today.
 
 ## Architecture
 
-### Three Notification Domains
+### Notification Domains
 
 | Domain | Abstraction | Implementation(s) |
 |--------|------------|-------------------|
 | **Messaging** | `NuvTools.Notification.Messaging` | `NuvTools.Notification.Messaging.Azure.ServiceBus` |
 | **Mail** | `NuvTools.Notification.Mail` | `NuvTools.Notification.Mail.Smtp` (MailKit), `NuvTools.Notification.Mail.Twilio` (Twilio Email API) |
+| **WhatsApp** | `NuvTools.Notification.WhatsApp` | `NuvTools.Notification.WhatsApp.Meta` (Meta Cloud API) |
 | **Realtime** | `NuvTools.Notification.Realtime` | `NuvTools.Notification.Realtime.Azure.SignalR` (server), `NuvTools.Notification.Realtime.Azure.SignalR.Client` |
 
 ### Key Interfaces
@@ -86,6 +87,15 @@ Capabilities a provider cannot honor throw `NotSupportedException` (e.g., SMTP f
 - **Attachments**: streams are Base64-encoded in memory; `contentType` is `"{MediaType}/{MediaExtension}"` and `filename` comes from the required `MailPart.FileName`. Requests over 10 MB are rejected locally.
 - **Twilio-only settings** (e.g., `IpPoolName`) live in `TwilioMailConfigurationSection`, never on the message.
 
+### WhatsApp Convention
+
+The application layer references **only** `NuvTools.Notification.WhatsApp`; the Mail layering rule applies. `MetaGraphClient` is the single place that calls the Graph API (credentials, errors, parsing).
+
+- **Multi-tenant by call**: `WhatsAppSender` / `WhatsAppAccount` carry the customer's ID and token; the configuration holds only defaults. Both records leave the token out of `ToString()`.
+- **Retries**: only 429 and connections never made. The API has no idempotency key, so a timeout or 5xx is never repeated. A 429 does not open the circuit breaker, which is shared by all senders.
+- **Logging**: `RemoveAllLoggers()` on the client, because the code exchange carries the app secret in the query string.
+- **Webhooks**: the signature is over the raw bytes. Unknown kinds and fields are left out, never an error.
+
 ### Serialization
 
 All message serialization uses `System.Text.Json` with `JsonSerializerDefaults.Web` (camelCase property names). The Twilio DTOs additionally pin every property with explicit `[JsonPropertyName]` because the API mixes casings (`filename` vs `contentType`).
@@ -96,11 +106,12 @@ All libraries use `IOptions<TSection>` with typed configuration classes register
 - `AddMessagingQueueConfiguration<T>(services, configuration, sectionName)` → `MessagingSection`
 - `AddMailConfiguration<T>(services, configuration, sectionName)` → `MailConfigurationSection` or a derived provider section
 - `AddSmtpMail(services, configuration, sectionName)` → `SmtpMailConfigurationSection` + `IMailService`
+- `AddMetaWhatsApp(services, configuration, sectionName, configureResilience)` → `MetaWhatsAppConfigurationSection` + the four WhatsApp services
 - `AddTwilioMail(services, configuration, sectionName, configureResilience)` → `TwilioMailConfigurationSection` + typed `HttpClient` as `IMailService`
 
 Mail configuration classes form a hierarchy: `MailConfigurationSection` (abstraction) holds only what every provider shares (`From`, `DisplayName`); `SmtpMailConfigurationSection` and `TwilioMailConfigurationSection` live in their own packages and add the infrastructure settings.
 
-Default config section names must contain **no dots** and no `NuvTools` prefix — a dotted key cannot be overridden by an environment variable on Linux/Azure App Service (`MailTwilio__AuthToken` works, `NuvTools.Notification.Mail.Twilio__AuthToken` does not). Current names: `"Mail"`, `"MailSmtp"`, `"MailTwilio"`, `"Messaging"`. Realtime has no configuration section.
+Default config section names must contain **no dots** and no `NuvTools` prefix — a dotted key cannot be overridden by an environment variable on Linux/Azure App Service (`MailTwilio__AuthToken` works, `NuvTools.Notification.Mail.Twilio__AuthToken` does not). Current names: `"Mail"`, `"MailSmtp"`, `"MailTwilio"`, `"WhatsApp"`, `"WhatsAppMeta"`, `"Messaging"`. Realtime has no configuration section.
 
 ## Project Settings
 
@@ -116,7 +127,7 @@ Default config section names must contain **no dots** and no `NuvTools` prefix �
 
 `.github/workflows/ci.yml` builds the solution in Release with `-warnaserror` and runs the tests on every push and pull request to `main`.
 
-Each package has its own manually-run publish workflow (`mail-publish.yml`, `smtp-publish.yml`, `twilio-publish.yml`, `messaging-publish.yml`, `servicebus-publish.yml`, `realtime-publish.yml`, `signalr-publish.yml` and `signalr-client-publish.yml`), calling the reusable `package-publish.yml`. It reads `<Version>` from the `.csproj` (never computes it), verifies the package, pushes through nuget.org trusted publishing behind the `nuget` environment, and then writes the release tag (`mail-vX.Y.Z`, `smtp-vX.Y.Z`, `twilio-vX.Y.Z`, `messaging-vX.Y.Z`, `servicebus-vX.Y.Z`, `realtime-vX.Y.Z`, `signalr-vX.Y.Z` and `signalr-client-vX.Y.Z`). See *Releasing* in the README.
+Each package has its own manually-run publish workflow (`mail-publish.yml`, `smtp-publish.yml`, `twilio-publish.yml`, `whatsapp-publish.yml`, `whatsapp-meta-publish.yml`, `messaging-publish.yml`, `servicebus-publish.yml`, `realtime-publish.yml`, `signalr-publish.yml` and `signalr-client-publish.yml`), calling the reusable `package-publish.yml`. It reads `<Version>` from the `.csproj` (never computes it), verifies the package, pushes through nuget.org trusted publishing behind the `nuget` environment, and then writes the release tag (`mail-vX.Y.Z`, `smtp-vX.Y.Z`, `twilio-vX.Y.Z`, `whatsapp-vX.Y.Z`, `whatsapp-meta-vX.Y.Z`, `messaging-vX.Y.Z`, `servicebus-vX.Y.Z`, `realtime-vX.Y.Z`, `signalr-vX.Y.Z` and `signalr-client-vX.Y.Z`). See *Releasing* in the README.
 
 - A new package needs its own small workflow file and a row in the README table.
 - The SourceLink and symbol settings (`PublishRepositoryUrl`, `EmbedUntrackedSources`, `IncludeSymbols`, `snupkg`) must be in every packable project: the workflow fails a package without its `.snupkg`.

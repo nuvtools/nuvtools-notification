@@ -1,6 +1,6 @@
 # NuvTools Notification Libraries
 
-A comprehensive set of modular .NET libraries for notification and messaging scenarios, including email, real-time communication, and cloud-based messaging with Azure Service Bus and SignalR.
+A comprehensive set of modular .NET libraries for notification and messaging scenarios, including email, SMS, WhatsApp, real-time communication, and cloud-based messaging with Azure Service Bus and SignalR.
 
 ## Libraries
 
@@ -13,6 +13,8 @@ A comprehensive set of modular .NET libraries for notification and messaging sce
 | **NuvTools.Notification.Mail.Twilio** | [![NuGet](https://img.shields.io/nuget/v/NuvTools.Notification.Mail.Twilio.svg)](https://www.nuget.org/packages/NuvTools.Notification.Mail.Twilio) | Implementation |
 | **NuvTools.Notification.Sms** | [![NuGet](https://img.shields.io/nuget/v/NuvTools.Notification.Sms.svg)](https://www.nuget.org/packages/NuvTools.Notification.Sms) | Abstraction |
 | **NuvTools.Notification.Sms.Twilio** | [![NuGet](https://img.shields.io/nuget/v/NuvTools.Notification.Sms.Twilio.svg)](https://www.nuget.org/packages/NuvTools.Notification.Sms.Twilio) | Implementation |
+| **NuvTools.Notification.WhatsApp** | [![NuGet](https://img.shields.io/nuget/v/NuvTools.Notification.WhatsApp.svg)](https://www.nuget.org/packages/NuvTools.Notification.WhatsApp) | Abstraction |
+| **NuvTools.Notification.WhatsApp.Meta** | [![NuGet](https://img.shields.io/nuget/v/NuvTools.Notification.WhatsApp.Meta.svg)](https://www.nuget.org/packages/NuvTools.Notification.WhatsApp.Meta) | Implementation |
 | **NuvTools.Notification.Realtime** | [![NuGet](https://img.shields.io/nuget/v/NuvTools.Notification.Realtime.svg)](https://www.nuget.org/packages/NuvTools.Notification.Realtime) | Abstraction |
 | **NuvTools.Notification.Realtime.Azure.SignalR** | [![NuGet](https://img.shields.io/nuget/v/NuvTools.Notification.Realtime.Azure.SignalR.svg)](https://www.nuget.org/packages/NuvTools.Notification.Realtime.Azure.SignalR) | Implementation |
 | **NuvTools.Notification.Realtime.Azure.SignalR.Client** | [![NuGet](https://img.shields.io/nuget/v/NuvTools.Notification.Realtime.Azure.SignalR.Client.svg)](https://www.nuget.org/packages/NuvTools.Notification.Realtime.Azure.SignalR.Client) | Implementation |
@@ -21,6 +23,7 @@ A comprehensive set of modular .NET libraries for notification and messaging sce
 
 - **[Mail](docs/Mail.md)** — Email notifications via SMTP with MailKit or the Twilio Email API
 - **[Sms](docs/Sms.md)** — SMS notifications via Twilio with webhook signature validation
+- **[WhatsApp](docs/WhatsApp.md)** — WhatsApp messages, replies, templates and customer accounts through Meta's Cloud API
 - **[Messaging](docs/Messaging.md)** — Azure Service Bus queues/topics with session and scheduled delivery support
 - **[Realtime](docs/Realtime.md)** — Real-time broadcasting with Azure SignalR
 
@@ -77,6 +80,8 @@ exactly one package. The steps themselves are shared, in the reusable `package-p
 | `NuvTools.Notification.Mail.Twilio` | `twilio-publish.yml` | `twilio-vX.Y.Z` |
 | `NuvTools.Notification.Sms` | `sms-publish.yml` | `sms-vX.Y.Z` |
 | `NuvTools.Notification.Sms.Twilio` | `sms-twilio-publish.yml` | `sms-twilio-vX.Y.Z` |
+| `NuvTools.Notification.WhatsApp` | `whatsapp-publish.yml` | `whatsapp-vX.Y.Z` |
+| `NuvTools.Notification.WhatsApp.Meta` | `whatsapp-meta-publish.yml` | `whatsapp-meta-vX.Y.Z` |
 | `NuvTools.Notification.Messaging` | `messaging-publish.yml` | `messaging-vX.Y.Z` |
 | `NuvTools.Notification.Messaging.Azure.ServiceBus` | `servicebus-publish.yml` | `servicebus-vX.Y.Z` |
 | `NuvTools.Notification.Realtime` | `realtime-publish.yml` | `realtime-vX.Y.Z` |
@@ -101,6 +106,7 @@ version is on nuget.org and refuses to push a package whose dependency is not th
 
 - `NuvTools.Notification.Mail` before `NuvTools.Notification.Mail.Smtp` and `NuvTools.Notification.Mail.Twilio`.
 - `NuvTools.Notification.Sms` before `NuvTools.Notification.Sms.Twilio`.
+- `NuvTools.Notification.WhatsApp` before `NuvTools.Notification.WhatsApp.Meta`.
 - `NuvTools.Notification.Messaging` before `NuvTools.Notification.Messaging.Azure.ServiceBus`.
 - `NuvTools.Notification.Realtime` before `NuvTools.Notification.Realtime.Azure.SignalR`.
 

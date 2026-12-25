@@ -13,11 +13,11 @@
     <Project Path="src\NuvTools.Notification.Realtime.Azure.SignalR.Client\NuvTools.Notification.Realtime.Azure.SignalR.Client.csproj" />
     <Project Path="src\NuvTools.Notification.Sms\NuvTools.Notification.Sms.csproj" />
     <Project Path="src\NuvTools.Notification.Sms.Twilio\NuvTools.Notification.Sms.Twilio.csproj" />
-    <Project Path="src\NuvTools.Notification.Meta.WhatsApp\NuvTools.Notification.Meta.WhatsApp.csproj" />
-    <Project Path="src\NuvTools.Notification.Meta.WhatsApp.CloudApi\NuvTools.Notification.Meta.WhatsApp.CloudApi.csproj" />
+    <Project Path="src\NuvTools.Notification.Chat\NuvTools.Notification.Chat.csproj" />
+    <Project Path="src\NuvTools.Notification.Chat.WhatsApp.Meta\NuvTools.Notification.Chat.WhatsApp.Meta.csproj" />
   </Folder>
   <Folder Name="/tests/">
-    <Project Path="tests\NuvTools.Notification.Meta.WhatsApp.CloudApi.Tests\NuvTools.Notification.Meta.WhatsApp.CloudApi.Tests.csproj" />
+    <Project Path="tests\NuvTools.Notification.Chat.WhatsApp.Meta.Tests\NuvTools.Notification.Chat.WhatsApp.Meta.Tests.csproj" />
   </Folder>
   <Properties Name="Configuration">
     <Property Name="Debug|Any CPU" />
